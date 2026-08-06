@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Authenticated PAL screenshots (contain personal data — keep local only)
+references/pal-ui/SCR-*.png
+references/pal-ui/SCR-*.jpg
+references/pal-ui/SCR-*.jpeg
+
+# CodeGraph index (generated)
+.codegraph/

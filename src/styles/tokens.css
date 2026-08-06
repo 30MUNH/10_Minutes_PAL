@@ -1,0 +1,110 @@
+/* PAL / MindPal Semantic Design Tokens
+ *
+ * EVIDENCE BASIS:
+ * - SCR-01 (workspace home): AVAILABLE — authenticated user session screenshot
+ * - SCR-02 (workflow library): AVAILABLE — authenticated user session screenshot
+ * - SCR-03 (create workflow dialog): MISSING — NOT PROVIDED
+ * - SCR-04 (workflow builder canvas): MISSING — NOT PROVIDED
+ * - SCR-05 (node inspector panel): MISSING — NOT PROVIDED
+ * - SCR-06 (completed run output): MISSING — NOT PROVIDED
+ *
+ * CLASSIFICATION KEY:
+ * - VERIFIED_BRAND_ASSET: Extracted from verified brand material (SVG logo fill)
+ * - ESTIMATED_FROM_SCREENSHOT: Visually sampled from SCR-01 or SCR-02 (not from computed styles or source code)
+ * - NEW_SEMANTIC_TOKEN: Created for this prototype; not observed in any PAL screenshot
+ * - INFERRED: Estimated based on documentation descriptions or general SaaS conventions
+ *
+ * FONT DISCLAIMER:
+ * Inter is an implementation fallback chosen for legibility and visual similarity.
+ * PAL's exact authenticated-product font remains unverified.
+ */
+:root {
+  /* ──── Brand & Primary Interaction Colors ──── */
+  --color-accent: #5A51E6;                          /* VERIFIED_BRAND_ASSET — SVG logo fill; observed as button bg in SCR-01 & SCR-02 */
+  --color-accent-hover: #4b42d4;                    /* NEW_SEMANTIC_TOKEN — darkened variant; hover state not directly captured */
+  --color-accent-active: #3e36b8;                   /* NEW_SEMANTIC_TOKEN — active press state; not directly captured */
+  --color-accent-soft: #eeebfe;                     /* ESTIMATED_FROM_SCREENSHOT — nav active bg in SCR-01 */
+  --color-accent-focus: rgba(90, 81, 230, 0.25);    /* NEW_SEMANTIC_TOKEN — focus ring glow; ring observed in SCR-01 but exact alpha not measured */
+
+  /* ──── Surface & Background Hierarchy ──── */
+  --color-app-bg: #f8f9fc;                          /* ESTIMATED_FROM_SCREENSHOT — main content area tint in SCR-01 */
+  --color-sidebar-bg: #ffffff;                      /* ESTIMATED_FROM_SCREENSHOT — sidebar appears white in SCR-01 */
+  --color-sidebar-border: #f0f0f5;                  /* ESTIMATED_FROM_SCREENSHOT — faint sidebar right edge in SCR-01 */
+  --color-header-bg: #ffffff;                       /* ESTIMATED_FROM_SCREENSHOT — top header bg in SCR-02 */
+  --color-header-border: #ebebf0;                   /* NEW_SEMANTIC_TOKEN — header bottom border; not directly visible in screenshots */
+  --color-surface-card: #ffffff;                    /* ESTIMATED_FROM_SCREENSHOT — workflow card bg in SCR-02 */
+  --color-surface-card-border: #e5e7eb;             /* ESTIMATED_FROM_SCREENSHOT — card border in SCR-02 */
+  --color-surface-card-hover: #f9fafb;              /* NEW_SEMANTIC_TOKEN — card hover bg; not directly observed */
+  --color-surface-subtle: #f3f4f6;                  /* ESTIMATED_FROM_SCREENSHOT — run count pill bg in SCR-01 */
+  --color-surface-muted: #f9fafb;                   /* NEW_SEMANTIC_TOKEN — muted surface variant */
+
+  /* ──── Form & Input Controls ──── */
+  --color-input-bg: #ffffff;                        /* ESTIMATED_FROM_SCREENSHOT — Mindie prompt box bg in SCR-01 */
+  --color-input-border: #e5e7eb;                    /* ESTIMATED_FROM_SCREENSHOT — search bar border in SCR-02 */
+  --color-input-border-hover: #d1d5db;              /* NEW_SEMANTIC_TOKEN — hover border; not directly observed */
+  --color-input-border-focus: #5A51E6;              /* ESTIMATED_FROM_SCREENSHOT — focus glow border color in SCR-01 */
+
+  /* ──── Typography & Text Colors ──── */
+  --color-text-primary: #111827;                    /* ESTIMATED_FROM_SCREENSHOT — heading text in SCR-01 & SCR-02 */
+  --color-text-secondary: #4b5563;                  /* ESTIMATED_FROM_SCREENSHOT — subtitle/label text in SCR-02 */
+  --color-text-muted: #9ca3af;                      /* ESTIMATED_FROM_SCREENSHOT — placeholder text in SCR-01 */
+  --color-text-on-accent: #ffffff;                  /* ESTIMATED_FROM_SCREENSHOT — button label on purple bg in SCR-01 */
+  --color-nav-active-text: #5A51E6;                 /* ESTIMATED_FROM_SCREENSHOT — active nav item text in SCR-01 */
+
+  /* ──── Semantic Feedback Colors ──── */
+  --color-success: #166534;                         /* ESTIMATED_FROM_SCREENSHOT — published badge text in SCR-01 */
+  --color-success-bg: #dcfce7;                      /* ESTIMATED_FROM_SCREENSHOT — published badge bg in SCR-01 */
+  --color-warning: #92400e;                         /* NEW_SEMANTIC_TOKEN — warning text; not observed in available screenshots */
+  --color-warning-bg: #fef3c7;                      /* NEW_SEMANTIC_TOKEN — warning bg; not observed in available screenshots */
+  --color-danger: #991b1b;                          /* NEW_SEMANTIC_TOKEN — danger text; not observed in available screenshots */
+  --color-danger-bg: #fee2e2;                       /* NEW_SEMANTIC_TOKEN — danger bg; not observed in available screenshots */
+
+  /* ──── Workflow Canvas & Builder Tokens ──── */
+  /* ALL INFERRED — SCR-04 and SCR-05 were not provided */
+  --color-canvas-bg: #f8fafc;                       /* INFERRED — canvas background from documentation descriptions */
+  --color-canvas-grid: #e2e8f0;                     /* INFERRED — dotted grid color; docs describe a canvas grid */
+  --color-node-bg: #ffffff;                         /* INFERRED — node card bg; extends card pattern from SCR-02 */
+  --color-node-border: #cbd5e1;                     /* INFERRED — node border; not directly observed */
+  --color-node-selected: #5A51E6;                   /* INFERRED — selected glow extends brand color; not directly observed on a canvas */
+  --color-edge-line: #94a3b8;                       /* INFERRED — connection line stroke; not observed */
+  --color-inspector-bg: #ffffff;                    /* INFERRED — inspector panel bg; not observed */
+  --color-inspector-border: #e2e8f0;                /* INFERRED — inspector border; not observed */
+
+  /* ──── Typography Specs ──── */
+  /* INFERRED — PAL's exact product font has NOT been verified from source or computed styles.
+   * Inter is an implementation fallback chosen for legibility and visual similarity. */
+  --font-family-product: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-size-xs: 12px;                             /* ESTIMATED_FROM_SCREENSHOT — badge/pill text in SCR-01 */
+  --font-size-sm: 13px;                             /* NEW_SEMANTIC_TOKEN */
+  --font-size-md: 14px;                             /* ESTIMATED_FROM_SCREENSHOT — body text in SCR-01 */
+  --font-size-lg: 16px;                             /* ESTIMATED_FROM_SCREENSHOT — nav item text in SCR-01 */
+  --font-size-xl: 18px;                             /* NEW_SEMANTIC_TOKEN */
+  --font-size-2xl: 24px;                            /* ESTIMATED_FROM_SCREENSHOT — page heading in SCR-02 */
+  --font-size-3xl: 28px;                            /* ESTIMATED_FROM_SCREENSHOT — workspace title in SCR-01 */
+  --font-weight-regular: 400;                       /* NEW_SEMANTIC_TOKEN */
+  --font-weight-medium: 500;                        /* ESTIMATED_FROM_SCREENSHOT — nav item weight in SCR-01 */
+  --font-weight-semibold: 600;                      /* ESTIMATED_FROM_SCREENSHOT — button label weight in SCR-01 */
+  --font-weight-bold: 700;                          /* ESTIMATED_FROM_SCREENSHOT — heading weight in SCR-01 */
+  --line-height-tight: 1.25;                        /* NEW_SEMANTIC_TOKEN */
+  --line-height-normal: 1.5;                        /* NEW_SEMANTIC_TOKEN */
+  --line-height-relaxed: 1.625;                     /* NEW_SEMANTIC_TOKEN */
+
+  /* ──── Layout Dimensions ──── */
+  --sidebar-width: 240px;                           /* ESTIMATED_FROM_SCREENSHOT — measured from SCR-01 viewport ratio */
+  --header-height: 56px;                            /* ESTIMATED_FROM_SCREENSHOT — measured from SCR-02 header row */
+  --control-height: 40px;                           /* NEW_SEMANTIC_TOKEN */
+  --content-max-width: 1040px;                      /* NEW_SEMANTIC_TOKEN */
+
+  /* ──── Radii & Shadows ──── */
+  --radius-xs: 4px;                                 /* NEW_SEMANTIC_TOKEN */
+  --radius-sm: 8px;                                 /* ESTIMATED_FROM_SCREENSHOT — button corners in SCR-01 */
+  --radius-md: 12px;                                /* ESTIMATED_FROM_SCREENSHOT — search input corners in SCR-02 */
+  --radius-lg: 16px;                                /* ESTIMATED_FROM_SCREENSHOT — card corners in SCR-02 */
+  --radius-full: 9999px;                            /* NEW_SEMANTIC_TOKEN — pill shapes */
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);      /* NEW_SEMANTIC_TOKEN */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);      /* ESTIMATED_FROM_SCREENSHOT — faint card shadow in SCR-02 */
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04); /* NEW_SEMANTIC_TOKEN */
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* NEW_SEMANTIC_TOKEN */
+  --shadow-focus: 0 0 0 3px rgba(90, 81, 230, 0.2); /* ESTIMATED_FROM_SCREENSHOT — focus glow ring in SCR-01 */
+}

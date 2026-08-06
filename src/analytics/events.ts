@@ -1,0 +1,27 @@
+import { AnalyticsEventName } from '../types/analytics';
+
+export const EVENT_DESCRIPTIONS: Record<AnalyticsEventName, string> = {
+  signup_completed: 'User completes initial account registration.',
+  workspace_created: 'User names and initializes their workspace.',
+  onboarding_started: 'User enters the onboarding flow.',
+  outcome_selected: 'User selects a primary business outcome card.',
+  sample_data_selected: 'User toggles or uses sample data fill.',
+  personal_input_submitted: 'User submits custom company/competitor input.',
+  workflow_run_started: 'Workflow execution engine is initiated.',
+  workflow_step_completed: 'A single step in the multi-agent workflow finishes.',
+  partial_result_viewed: 'An early partial finding is displayed to the user.',
+  workflow_run_completed: 'All workflow steps complete successfully.',
+  workflow_run_cancelled: 'User explicitly cancels a running workflow execution.',
+  workflow_run_failed: 'Workflow execution encounters an error.',
+  result_viewed: 'The final deliverable is rendered in the user view.',
+  refinement_selected: 'User picks a refinement option.',
+  result_refined: 'Refining algorithm completes and updates deliverable.',
+  value_action_completed: 'User completes a value action (Copy, Save, Export, Share, etc.).',
+  result_saved: 'Result is saved to workspace recent items.',
+  result_copied: 'Result text copied to clipboard.',
+  result_exported: 'Result exported as Markdown file.',
+  result_shared: 'Share dialog opened and link copied.',
+  workflow_revealed: 'User opens the underlying multi-agent workflow canvas.',
+  workflow_customized: 'User toggles or edits a workflow property.',
+  onboarding_exited: 'User exits or resets the onboarding flow.',
+};

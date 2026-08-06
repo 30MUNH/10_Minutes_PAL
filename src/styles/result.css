@@ -1,0 +1,54 @@
+/* Deliverable Surface & Result Styles — INFERRED (SCR-06 was not provided)
+ * These patterns inherit card surface tokens from SCR-01/SCR-02 (ESTIMATED_FROM_SCREENSHOT)
+ * and extend them with NEW_SEMANTIC_TOKEN values for result-specific layout.
+ * Visual fidelity against actual PAL result screens remains UNVERIFIED. */
+
+.pal-result-surface {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-surface-card-border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.pal-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-surface-card-border);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.pal-result-title {
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.pal-result-section {
+  margin-bottom: 24px;
+}
+
+.pal-section-title {
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+
+.pal-section-content {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.pal-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-surface-card-border);
+}
