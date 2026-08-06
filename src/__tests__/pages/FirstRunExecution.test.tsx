@@ -11,8 +11,8 @@ describe('FirstRunExecutionPage Component', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/PAL Multi-Agent Workflow Execution/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mindie is building your AI workflow/i)).toBeInTheDocument();
     expect(screen.getByText(/Cancel Run/i)).toBeInTheDocument();
-    expect(screen.getByText(/Website Signal Extractor/i)).toBeInTheDocument();
+    expect(screen.getByText(/Knowledge Layer Setup/i)).toBeInTheDocument();
   });
 });

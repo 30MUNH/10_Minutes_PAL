@@ -11,8 +11,8 @@ describe('WorkflowRevealPage Component', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Workflow Revealed: PAL created this automatically/i)).toBeInTheDocument();
-    expect(screen.getByText(/Website Research Agent/i)).toBeInTheDocument();
-    expect(screen.getByText(/Node Inspector/i)).toBeInTheDocument();
+    expect(screen.getByText(/Workflow revealed: Mindie built this from your expertise source/i)).toBeInTheDocument();
+    expect(screen.getByText(/Knowledge Agent/i)).toBeInTheDocument();
+    expect(screen.getByText(/Node inspector/i)).toBeInTheDocument();
   });
 });

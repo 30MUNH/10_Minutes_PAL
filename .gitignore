@@ -26,3 +26,7 @@ references/pal-ui/SCR-*.jpeg
 
 # CodeGraph index (generated)
 .codegraph/
+
+# Local cache
+.vite-cache/
+

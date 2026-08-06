@@ -11,8 +11,8 @@ describe('FirstRunPage Component', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/What would you like PAL to complete for you today\?/i)).toBeInTheDocument();
-    expect(screen.getByText(/Research my market or competitors/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/RECOMMENDED GOLDEN PATH/i)[0]).toBeInTheDocument();
+    expect(screen.getByText(/What should Mindie build from your expertise today\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/Turn my expertise into a client-facing AI workflow/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/RECOMMENDED PAL PATH/i)[0]).toBeInTheDocument();
   });
 });

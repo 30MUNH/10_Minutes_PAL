@@ -22,6 +22,6 @@ describe('resultGenerator & refinementEngine', () => {
 
     expect(refinedRes.versions.length).toBe(2);
     expect(refinedRes.currentVersionIndex).toBe(1);
-    expect(refinedRes.versions[1].refinementLabel).toBe('More Executive');
+    expect(refinedRes.versions[1].refinementLabel).toBe('More like my brand');
   });
 });

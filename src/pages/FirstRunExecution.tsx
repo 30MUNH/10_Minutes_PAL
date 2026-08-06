@@ -71,10 +71,10 @@ export const FirstRunExecutionPage: React.FC = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <div>
             <h2 style={{ fontSize: '20px', fontWeight: 700, margin: '0 0 4px 0' }}>
-              PAL Multi-Agent Workflow Execution
+              Mindie is building your AI workflow
             </h2>
             <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>
-              Estimated Credit Usage: ~12 credits · Running 6 sequential multi-agent steps
+              Running 6 steps across knowledge, orchestration, delivery, and quality check
             </div>
           </div>
           <button
@@ -97,7 +97,7 @@ export const FirstRunExecutionPage: React.FC = () => {
         {/* Progress Bar */}
         <div style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '6px', fontWeight: 600 }}>
-            <span>Execution Progress</span>
+            <span>Build progress</span>
             <span style={{ color: 'var(--color-accent)' }}>{progressPercent}%</span>
           </div>
           <div style={{ height: '8px', background: 'var(--color-surface-subtle)', borderRadius: '4px', overflow: 'hidden' }}>
@@ -146,7 +146,7 @@ export const FirstRunExecutionPage: React.FC = () => {
 
         {state.partialFindings.length > 0 && (
           <div style={{ padding: '16px', background: 'var(--color-warning-bg)', border: '1px solid #ffe58f', borderRadius: 'var(--radius-sm)' }}>
-            <h4 style={{ margin: '0 0 8px 0', color: 'var(--color-warning)', fontSize: '14px' }}>💡 Early Partial Finding Captured</h4>
+            <h4 style={{ margin: '0 0 8px 0', color: 'var(--color-warning)', fontSize: '14px' }}>Early workflow signal</h4>
             {state.partialFindings.map(pf => (
               <div key={pf.id} style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>
                 <strong style={{ color: 'var(--color-text-primary)' }}>{pf.title}:</strong> {pf.content}

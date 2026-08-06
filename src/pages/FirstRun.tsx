@@ -18,7 +18,7 @@ export const FirstRunPage: React.FC = () => {
     if (useCase.id === 'competitive_research') {
       navigate('/first-run/input');
     } else {
-      alert(`For this case study prototype, the competitive research path ("${useCases[0].title}") receives the deepest implementation. Redirecting to competitive research input.`);
+      alert(`For this case study prototype, the expertise-to-workflow path ("${useCases[0].title}") receives the deepest implementation. Redirecting to that input.`);
       navigate('/first-run/input');
     }
   };
@@ -28,10 +28,10 @@ export const FirstRunPage: React.FC = () => {
       <div style={{ maxWidth: '800px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
           <h1 style={{ marginBottom: '8px', fontSize: '28px', fontWeight: 700 }}>
-            What would you like PAL to complete for you today?
+            What should Mindie build from your expertise today?
           </h1>
           <p style={{ color: 'var(--color-text-secondary)', fontSize: '15px', margin: 0 }}>
-            Choose a business outcome below. PAL will execute a pre-configured multi-agent workflow for you.
+            Start from a real PAL outcome: knowledge in, workflow orchestration, branded client delivery out.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export const FirstRunPage: React.FC = () => {
                     fontWeight: 700,
                   }}
                 >
-                  RECOMMENDED GOLDEN PATH
+                  RECOMMENDED PAL PATH
                 </span>
               )}
               <h3 style={{ margin: '0 0 4px 0', color: 'var(--color-text-primary)', fontSize: '18px' }}>
@@ -75,7 +75,7 @@ export const FirstRunPage: React.FC = () => {
                 {uc.description}
               </p>
               <div style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <strong style={{ color: 'var(--color-text-secondary)' }}>Expected Deliverable:</strong> {uc.expectedOutputs[0]}
+                <strong style={{ color: 'var(--color-text-secondary)' }}>First value:</strong> {uc.expectedOutputs[0]}
               </div>
               <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'flex-end' }}>
                 <button className="btn-pal-primary">

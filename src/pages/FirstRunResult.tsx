@@ -35,13 +35,13 @@ export const FirstRunResultPage: React.FC = () => {
     const text = currentVersion.sections.map(s => `${s.title}\n${s.content}`).join('\n\n');
     navigator.clipboard.writeText(text);
     dispatch({ type: 'SAVE_RESULT' }); // triggers value action
-    showToast('Copied full brief to clipboard!');
+    showToast('Copied workflow summary to clipboard.');
   };
 
   const handleSave = () => {
     dispatch({ type: 'SAVE_RESULT' });
     saveStateToStorage(state);
-    showToast('Saved positioning brief to workspace items!');
+    showToast('Saved workflow to workspace items.');
   };
 
   const handleExport = () => {
@@ -51,10 +51,10 @@ export const FirstRunResultPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${result.companyName}_Competitive_Brief.md`;
+    a.download = `${result.companyName}_MindPal_Workflow.md`;
     a.click();
     dispatch({ type: 'SAVE_RESULT' });
-    showToast('Exported Markdown deliverable!');
+    showToast('Exported workflow as Markdown.');
   };
 
   const handleShare = () => {
@@ -69,7 +69,7 @@ export const FirstRunResultPage: React.FC = () => {
     dispatch({ type: 'COMPLETE_REFINEMENT', updatedResult: updated });
     const nextState = onboardingReducer(state, { type: 'COMPLETE_REFINEMENT', updatedResult: updated });
     saveStateToStorage(nextState);
-    showToast(`Applied "${refinementType}" refinement!`);
+    showToast(`Applied "${refinementType}" refinement.`);
   };
 
   const handleVersionSwitch = (idx: number) => {
@@ -93,7 +93,7 @@ export const FirstRunResultPage: React.FC = () => {
         <div style={{ textAlign: 'center', padding: '40px' }}>
           <h2>No result generated yet.</h2>
           <button onClick={() => navigate('/first-run/input')} className="btn-pal-primary" style={{ marginTop: '16px' }}>
-            Go to Input Form
+            Go to input form
           </button>
         </div>
       </AppShell>
@@ -112,11 +112,11 @@ export const FirstRunResultPage: React.FC = () => {
         {showShareModal && (
           <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 999 }}>
             <div className="pal-card" style={{ maxWidth: '420px', width: '100%' }}>
-              <h3 style={{ margin: '0 0 8px 0', fontSize: '18px' }}>Share Competitive Brief</h3>
-              <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)', marginBottom: '16px' }}>Anyone with this link can view this brief:</p>
-              <input readOnly value={`https://app.mindpal.space/share/brief_${result.id}`} className="pal-input" style={{ marginBottom: '16px' }} />
+              <h3 style={{ margin: '0 0 8px 0', fontSize: '18px' }}>Share AI workflow</h3>
+              <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)', marginBottom: '16px' }}>Anyone with this link can preview the client-facing AI experience:</p>
+              <input readOnly value={`https://app.mindpal.space/share/workflow_${result.id}`} className="pal-input" style={{ marginBottom: '16px' }} />
               <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-                <button onClick={() => { navigator.clipboard.writeText(`https://app.mindpal.space/share/brief_${result.id}`); showToast('Share link copied!'); setShowShareModal(false); }} className="btn-pal-primary">Copy Link</button>
+                <button onClick={() => { navigator.clipboard.writeText(`https://app.mindpal.space/share/workflow_${result.id}`); showToast('Share link copied.'); setShowShareModal(false); }} className="btn-pal-primary">Copy link</button>
                 <button onClick={() => setShowShareModal(false)} className="btn-pal-secondary">Close</button>
               </div>
             </div>
@@ -125,7 +125,7 @@ export const FirstRunResultPage: React.FC = () => {
 
         {/* Value Banner */}
         <div style={{ background: 'var(--color-success-bg)', border: '1px solid #bbf7d0', padding: '16px 20px', borderRadius: 'var(--radius-md)', marginBottom: '20px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--color-success)', fontWeight: 700, letterSpacing: '0.05em' }}>WOW MOMENT DELIVERED</div>
+          <div style={{ fontSize: '12px', color: 'var(--color-success)', fontWeight: 700, letterSpacing: '0.05em' }}>FIRST VALUE DELIVERED</div>
           <div style={{ fontSize: '16px', fontWeight: 700, color: '#14532d', margin: '4px 0' }}>{result.valueStatement}</div>
           <div style={{ fontSize: '12px', color: '#15803d' }}>
             PFV10 Activation Status: {pfv10Eval.isActivated ? '✅ ACTIVATED' : '⏳ In Progress (Complete a value action to activate)'}
@@ -152,7 +152,7 @@ export const FirstRunResultPage: React.FC = () => {
 
         {/* Refinement Panel */}
         <div className="pal-card" style={{ marginBottom: '24px' }}>
-          <h4 style={{ margin: '0 0 10px 0', fontSize: '14px', fontWeight: 600 }}>How should PAL improve this deliverable? (Second Wow Moment)</h4>
+          <h4 style={{ margin: '0 0 10px 0', fontSize: '14px', fontWeight: 600 }}>Ask Mindie to tune the workflow</h4>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {refinementOptions.map(opt => (
               <button

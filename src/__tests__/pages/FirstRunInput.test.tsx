@@ -11,9 +11,9 @@ describe('FirstRunInputPage Component', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Research My Market or Competitors/i)).toBeInTheDocument();
-    expect(screen.getByPlaceholderText('https://example.com')).toBeInTheDocument();
-    expect(screen.getByText(/Fill AcmeCloud/i)).toBeInTheDocument();
+    expect(screen.getByText(/Give Mindie one source of expertise/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('https://your-site.com/framework')).toBeInTheDocument();
+    expect(screen.getByText(/Fill Video Brand Academy/i)).toBeInTheDocument();
   });
 
   it('validates empty URL submission', () => {
@@ -23,10 +23,10 @@ describe('FirstRunInputPage Component', () => {
       </MemoryRouter>
     );
 
-    const submitBtn = screen.getByText(/Start Multi-Agent Research Run/i);
+    const submitBtn = screen.getByText(/Build with Mindie/i);
     fireEvent.click(submitBtn);
 
-    expect(screen.getByText(/Please enter a valid company URL/i)).toBeInTheDocument();
+    expect(screen.getByText(/Please enter a framework, SOP, or offer URL/i)).toBeInTheDocument();
   });
 
   it('fills sample data when sample button clicked', () => {
@@ -36,10 +36,10 @@ describe('FirstRunInputPage Component', () => {
       </MemoryRouter>
     );
 
-    const sampleBtn = screen.getByText(/Fill AcmeCloud/i);
+    const sampleBtn = screen.getByText(/Fill Video Brand Academy/i);
     fireEvent.click(sampleBtn);
 
-    const input = screen.getByPlaceholderText('https://example.com') as HTMLInputElement;
-    expect(input.value).toBe('https://acmecloud.io');
+    const input = screen.getByPlaceholderText('https://your-site.com/framework') as HTMLInputElement;
+    expect(input.value).toBe('https://videobrandacademy.com');
   });
 });

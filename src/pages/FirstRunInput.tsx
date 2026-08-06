@@ -46,8 +46,8 @@ export const FirstRunInputPage: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!companyUrl.trim()) {
-      setError('Please enter a valid company URL.');
-      dispatch({ type: 'VALIDATION_ERROR', error: 'Please enter a valid company URL.' });
+      setError('Please enter a framework, SOP, or offer URL.');
+      dispatch({ type: 'VALIDATION_ERROR', error: 'Please enter a framework, SOP, or offer URL.' });
       return;
     }
 
@@ -72,17 +72,17 @@ export const FirstRunInputPage: React.FC = () => {
 
   return (
     <AppShell>
-      <div className="pal-card" style={{ maxWidth: '600px', margin: '0 auto' }}>
+      <div className="pal-card" style={{ maxWidth: '640px', margin: '0 auto' }}>
         <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '8px' }}>
-          Research My Market or Competitors
+          Give Mindie one source of expertise
         </h2>
         <p style={{ color: 'var(--color-text-secondary)', fontSize: '14px', marginBottom: '20px' }}>
-          PAL will research, analyze, synthesize, and review a competitive positioning brief.
+          PAL will extract your knowledge, design a client intake, orchestrate agents, and package the result as a branded AI workflow.
         </p>
 
         <div style={{ padding: '12px 16px', background: 'var(--color-surface-subtle)', borderRadius: 'var(--radius-sm)', marginBottom: '24px', border: '1px solid var(--color-surface-card-border)' }}>
           <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--color-text-secondary)', marginBottom: '8px' }}>
-            TRY WITH SAMPLE DATA:
+            TRY A PAL-STYLE TEMPLATE
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {sampleCompanies.map(sc => (
@@ -102,44 +102,44 @@ export const FirstRunInputPage: React.FC = () => {
         <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', fontWeight: 600, fontSize: '14px', marginBottom: '6px', color: 'var(--color-text-primary)' }}>
-              Company or Product URL <span style={{ color: 'var(--color-danger)' }}>*</span>
+              Framework, SOP, or offer URL <span style={{ color: 'var(--color-danger)' }}>*</span>
             </label>
             <input
               type="text"
               className="pal-input"
               value={companyUrl}
               onChange={e => { setCompanyUrl(e.target.value); setError(null); }}
-              placeholder="https://example.com"
+              placeholder="https://your-site.com/framework"
             />
             {error && <div style={{ color: 'var(--color-danger)', fontSize: '12px', marginTop: '6px' }}>{error}</div>}
           </div>
 
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', fontWeight: 600, fontSize: '14px', marginBottom: '6px', color: 'var(--color-text-primary)' }}>
-              Competitor URL (Optional)
+              Client outcome or audience (Optional)
             </label>
             <input
               type="text"
               className="pal-input"
               value={competitorUrl}
               onChange={e => setCompetitorUrl(e.target.value)}
-              placeholder="https://competitor.com"
+              placeholder="Course creators who need a weekly content plan"
             />
           </div>
 
           <div style={{ marginBottom: '24px' }}>
             <label style={{ display: 'block', fontWeight: 600, fontSize: '14px', marginBottom: '6px', color: 'var(--color-text-primary)' }}>
-              Primary Business Goal (Optional)
+              First client-facing output (Optional)
             </label>
             <select
               value={businessGoal}
               className="pal-input"
               onChange={e => setBusinessGoal(e.target.value as BusinessGoal)}
             >
-              <option value="positioning">Improve competitive positioning</option>
-              <option value="content_opportunities">Find content opportunities</option>
-              <option value="sales_prep">Prepare for a sales conversation</option>
-              <option value="new_market">Understand a new market</option>
+              <option value="positioning">Strategy recommendation</option>
+              <option value="content_opportunities">Content plan</option>
+              <option value="sales_prep">Client readiness checklist</option>
+              <option value="new_market">Discovery report</option>
             </select>
           </div>
 
@@ -148,7 +148,7 @@ export const FirstRunInputPage: React.FC = () => {
             className="btn-pal-primary"
             style={{ width: '100%', padding: '12px', fontSize: '15px' }}
           >
-            Start Multi-Agent Research Run ⚡
+            Build with Mindie
           </button>
         </form>
       </div>

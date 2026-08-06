@@ -44,17 +44,17 @@ export class SimulatedWorkflowEngine {
 
     const stepIdx = this.currentStep;
     const step = initialCompetitiveWorkflowSteps[stepIdx];
-    const preview = `Completed analysis for ${this.companyName} in ${step.name}`;
+    const preview = `Completed ${step.name} for ${this.companyName}`;
 
     this.callbacks.onStepAdvance(stepIdx, preview);
 
-    // Emit partial finding on Step 3
+    // Emit partial finding on Step 3.
     if (stepIdx === 2) {
       const finding: PartialFinding = {
         id: `pf_${Date.now()}`,
         stepId: step.id,
-        title: 'Initial Market Intelligence Signal Identified',
-        content: `PAL identified 3 primary competitor categories for ${this.companyName}: Legacy Enterprise, Fast-Follow SMB tools, and Niche Specialists.`,
+        title: 'Mindie drafted the workflow spine',
+        content: `PAL identified the core client journey for ${this.companyName}: Intake, Framework Application, Client Output, Quality Check, and Delivery.`,
         timestamp: Date.now(),
       };
       this.callbacks.onPartialFinding(finding);
